@@ -1,0 +1,1129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>ShopScape — One platform for solo sellers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,200;0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,300&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --navy: #0F1F3D;
+  --teal: #00C9A7;
+  --teal-light: #E8F8F5;
+  --teal-dark: #00A98C;
+  --slate: #6B7A99;
+  --surface: #F6F8FA;
+  --border: #E2E6EA;
+  --white: #FFFFFF;
+  --red-light: #FEE2E2;
+  --red: #DC2626;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'DM Sans', sans-serif;
+  color: var(--navy);
+  background: var(--white);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── NAV ── */
+nav {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(255,255,255,0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 0.5px solid var(--border);
+  padding: 0 48px;
+  height: 64px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.nav-logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+.nav-logo-text { font-size: 20px; font-weight: 300; color: var(--navy); letter-spacing: -0.5px; }
+.nav-logo-text strong { font-weight: 600; }
+.nav-links { display: flex; align-items: center; gap: 32px; }
+.nav-links a { font-size: 13px; font-weight: 500; color: var(--slate); text-decoration: none; transition: color 0.2s; }
+.nav-links a:hover { color: var(--navy); }
+.nav-cta { display: flex; align-items: center; gap: 12px; }
+.btn { display: inline-flex; align-items: center; gap: 6px; padding: 0 20px; height: 40px; border-radius: 10px; font-size: 13px; font-weight: 600; cursor: pointer; text-decoration: none; font-family: 'DM Sans', sans-serif; border: none; transition: all 0.2s; }
+.btn-outline { background: transparent; border: 1.5px solid var(--border); color: var(--navy); }
+.btn-outline:hover { border-color: var(--navy); }
+.btn-primary { background: var(--navy); color: #fff; }
+.btn-primary:hover { background: #172d55; }
+.btn-teal { background: var(--teal); color: #063d33; }
+.btn-teal:hover { background: var(--teal-dark); }
+.btn-lg { height: 52px; padding: 0 32px; font-size: 15px; border-radius: 12px; }
+
+/* ── HERO ── */
+.hero {
+  padding: 100px 48px 80px;
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  align-items: center;
+}
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--teal-light); color: #065F46;
+  font-size: 11px; font-weight: 600; letter-spacing: 0.5px;
+  padding: 5px 12px; border-radius: 20px;
+  margin-bottom: 24px;
+}
+.hero-badge-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--teal); }
+h1 {
+  font-family: 'DM Serif Display', serif;
+  font-size: 52px;
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -1px;
+  color: var(--navy);
+  margin-bottom: 20px;
+}
+h1 em { font-style: italic; color: var(--teal-dark); }
+.hero-sub {
+  font-size: 17px;
+  font-weight: 300;
+  color: var(--slate);
+  line-height: 1.65;
+  margin-bottom: 36px;
+  max-width: 460px;
+}
+.hero-actions { display: flex; align-items: center; gap: 14px; margin-bottom: 40px; }
+.hero-proof { display: flex; align-items: center; gap: 10px; }
+.proof-avatars { display: flex; }
+.proof-avatar {
+  width: 28px; height: 28px; border-radius: 50%;
+  border: 2px solid white;
+  margin-left: -8px; font-size: 10px; font-weight: 600;
+  display: flex; align-items: center; justify-content: center;
+}
+.proof-avatar:first-child { margin-left: 0; }
+.proof-text { font-size: 12px; color: var(--slate); }
+.proof-text strong { color: var(--navy); font-weight: 600; }
+
+/* hero mockup */
+.hero-mockup {
+  background: var(--navy);
+  border-radius: 20px;
+  padding: 20px;
+  position: relative;
+  overflow: hidden;
+}
+.hero-mockup::before {
+  content: '';
+  position: absolute; top: -40px; right: -40px;
+  width: 200px; height: 200px;
+  background: rgba(0,201,167,0.08);
+  border-radius: 50%;
+}
+.mock-header {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 16px;
+}
+.mock-logo { display: flex; align-items: center; gap: 8px; }
+.mock-logo-text { font-size: 14px; font-weight: 300; color: #fff; }
+.mock-logo-text strong { font-weight: 600; }
+.mock-pill { background: rgba(0,201,167,0.15); color: var(--teal); font-size: 10px; font-weight: 600; padding: 3px 10px; border-radius: 20px; }
+.mock-stats { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; margin-bottom: 14px; }
+.mock-stat { background: rgba(255,255,255,0.06); border-radius: 8px; padding: 10px 12px; }
+.mock-stat-label { font-size: 9px; color: rgba(255,255,255,0.4); margin-bottom: 4px; font-weight: 500; }
+.mock-stat-val { font-size: 16px; font-weight: 600; color: #fff; }
+.mock-stat-delta { font-size: 9px; color: var(--teal); margin-top: 2px; font-weight: 500; }
+.mock-card { background: rgba(255,255,255,0.05); border-radius: 10px; padding: 12px; margin-bottom: 10px; }
+.mock-card-title { font-size: 10px; font-weight: 600; color: rgba(255,255,255,0.5); margin-bottom: 10px; letter-spacing: 0.5px; text-transform: uppercase; }
+.mock-bars { display: flex; align-items: flex-end; gap: 5px; height: 50px; }
+.mock-bar { flex: 1; background: rgba(255,255,255,0.08); border-radius: 3px 3px 0 0; }
+.mock-bar.hi { background: var(--teal); }
+.mock-inbox-item { display: flex; align-items: center; gap: 8px; padding: 7px 0; border-bottom: 0.5px solid rgba(255,255,255,0.06); }
+.mock-inbox-item:last-child { border-bottom: none; }
+.mock-inbox-av { width: 24px; height: 24px; border-radius: 50%; font-size: 8px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.mock-inbox-text { flex: 1; }
+.mock-inbox-name { font-size: 10px; font-weight: 500; color: #fff; }
+.mock-inbox-preview { font-size: 9px; color: rgba(255,255,255,0.35); }
+.mock-badge { font-size: 8px; font-weight: 600; padding: 2px 7px; border-radius: 10px; }
+.mb-green { background: rgba(0,201,167,0.15); color: var(--teal); }
+.mb-amber { background: rgba(251,191,36,0.15); color: #F59E0B; }
+.mb-red { background: rgba(220,38,38,0.12); color: #F87171; }
+
+/* ── LOGOS ── */
+.logos-section {
+  background: var(--surface);
+  padding: 28px 48px;
+  border-top: 0.5px solid var(--border);
+  border-bottom: 0.5px solid var(--border);
+  text-align: center;
+}
+.logos-label { font-size: 11px; font-weight: 500; color: var(--slate); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 18px; }
+.logos-row { display: flex; align-items: center; justify-content: center; gap: 48px; flex-wrap: wrap; }
+.logo-pill { font-size: 14px; font-weight: 600; color: #B0B8C8; letter-spacing: -0.3px; }
+
+/* ── SECTIONS ── */
+section { padding: 96px 48px; max-width: 1100px; margin: 0 auto; }
+.section-eyebrow { font-size: 11px; font-weight: 600; color: var(--teal-dark); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 14px; }
+h2 {
+  font-family: 'DM Serif Display', serif;
+  font-size: 40px; font-weight: 400;
+  line-height: 1.15; letter-spacing: -0.5px;
+  margin-bottom: 16px;
+}
+h2 em { font-style: italic; color: var(--teal-dark); }
+.section-sub { font-size: 17px; font-weight: 300; color: var(--slate); line-height: 1.6; max-width: 520px; margin-bottom: 56px; }
+
+/* ── FEATURES ── */
+.features-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; }
+.feature-card {
+  background: var(--white);
+  border: 0.5px solid var(--border);
+  border-radius: 16px;
+  padding: 28px;
+  transition: border-color 0.2s, transform 0.2s;
+}
+.feature-card:hover { border-color: var(--teal); transform: translateY(-2px); }
+.feature-icon {
+  width: 44px; height: 44px; border-radius: 12px;
+  background: var(--teal-light); display: flex; align-items: center; justify-content: center;
+  margin-bottom: 18px;
+}
+.feature-title { font-size: 16px; font-weight: 600; color: var(--navy); margin-bottom: 8px; }
+.feature-desc { font-size: 13px; color: var(--slate); line-height: 1.65; margin-bottom: 16px; }
+.feature-bullets { display: flex; flex-direction: column; gap: 6px; }
+.feature-bullet { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--slate); }
+.feature-bullet::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: var(--teal); flex-shrink: 0; }
+
+/* ── COMPARISON ── */
+.comparison-section { background: var(--surface); padding: 96px 0; }
+
+.comparison-inner { max-width: 1100px; margin: 0 auto; padding: 0 48px; }
+.comparison-table { width: 100%; border-collapse: collapse; margin-top: 40px; }
+.comparison-table th {
+  padding: 14px 20px; text-align: left; font-size: 12px; font-weight: 600;
+  color: var(--slate); letter-spacing: 0.5px; border-bottom: 1.5px solid var(--border);
+}
+.comparison-table th.highlight { color: var(--navy); }
+.comparison-table td { padding: 14px 20px; font-size: 13px; border-bottom: 0.5px solid var(--border); color: var(--navy); }
+.comparison-table tr:last-child td { border-bottom: none; }
+.comparison-table td.highlight { font-weight: 600; background: rgba(0,201,167,0.04); }
+.check { color: var(--teal); font-weight: 700; font-size: 15px; }
+.cross { color: #D1D5DB; font-weight: 700; font-size: 15px; }
+.partial { color: #F59E0B; font-weight: 600; font-size: 12px; }
+
+/* ── PRICING ── */
+.pricing-card {
+  max-width: 400px; margin: 0 auto;
+  background: var(--navy);
+  border-radius: 24px;
+  padding: 40px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.pricing-card::before {
+  content: ''; position: absolute;
+  top: -60px; right: -60px;
+  width: 200px; height: 200px;
+  background: rgba(0,201,167,0.07);
+  border-radius: 50%;
+}
+.pricing-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: rgba(0,201,167,0.15); color: var(--teal);
+  font-size: 11px; font-weight: 600; padding: 5px 14px; border-radius: 20px;
+  margin-bottom: 24px;
+}
+.price { font-size: 64px; font-weight: 700; color: #fff; letter-spacing: -2px; line-height: 1; }
+.price sub { font-size: 22px; font-weight: 400; letter-spacing: 0; }
+.price-period { font-size: 13px; color: rgba(255,255,255,0.4); margin-top: 6px; margin-bottom: 32px; }
+.price-features { display: flex; flex-direction: column; gap: 12px; text-align: left; margin-bottom: 36px; }
+.price-feature { display: flex; align-items: center; gap: 12px; font-size: 13px; color: rgba(255,255,255,0.75); }
+.price-feature-check { width: 18px; height: 18px; border-radius: 50%; background: rgba(0,201,167,0.2); color: var(--teal); display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 700; flex-shrink: 0; }
+.price-note { font-size: 11px; color: rgba(255,255,255,0.3); margin-top: 16px; }
+
+/* ── TESTIMONIALS ── */
+.testimonials-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; }
+.testimonial {
+  background: var(--white);
+  border: 0.5px solid var(--border);
+  border-radius: 16px; padding: 24px;
+}
+.testimonial-stars { color: var(--teal); font-size: 13px; margin-bottom: 12px; letter-spacing: 2px; }
+.testimonial-text { font-size: 14px; color: var(--navy); line-height: 1.65; margin-bottom: 16px; font-weight: 300; }
+.testimonial-text strong { font-weight: 600; }
+.testimonial-author { display: flex; align-items: center; gap: 10px; }
+.testimonial-avatar { width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; }
+.testimonial-name { font-size: 12px; font-weight: 600; color: var(--navy); }
+.testimonial-meta { font-size: 11px; color: var(--slate); }
+
+/* ── FAQ ── */
+.faq-list { display: flex; flex-direction: column; gap: 0; max-width: 680px; }
+.faq-item { border-bottom: 0.5px solid var(--border); }
+.faq-q { padding: 20px 0; font-size: 15px; font-weight: 500; color: var(--navy); cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
+.faq-q:hover { color: var(--teal-dark); }
+.faq-a { font-size: 14px; color: var(--slate); line-height: 1.7; padding-bottom: 20px; display: none; }
+.faq-a.open { display: block; }
+.faq-icon { font-size: 18px; color: var(--slate); transition: transform 0.2s; font-weight: 300; }
+.faq-icon.open { transform: rotate(45deg); color: var(--teal); }
+
+/* ── CTA SECTION ── */
+.cta-section {
+  background: var(--navy);
+  padding: 96px 48px;
+  text-align: center;
+}
+.cta-section h2 { color: #fff; max-width: 600px; margin: 0 auto 16px; }
+.cta-section p { font-size: 17px; color: rgba(255,255,255,0.5); font-weight: 300; margin-bottom: 36px; }
+.cta-sub { font-size: 12px; color: rgba(255,255,255,0.3); margin-top: 16px; }
+
+/* ── FOOTER ── */
+footer {
+  background: var(--surface);
+  border-top: 0.5px solid var(--border);
+  padding: 40px 48px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.footer-logo-text { font-size: 16px; font-weight: 300; color: var(--navy); }
+.footer-logo-text strong { font-weight: 600; }
+.footer-links { display: flex; gap: 28px; }
+.footer-links a { font-size: 12px; color: var(--slate); text-decoration: none; }
+.footer-copy { font-size: 11px; color: #B0B8C8; }
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.hero-left > * { animation: fadeUp 0.6s ease both; }
+.hero-left > *:nth-child(1) { animation-delay: 0.05s; }
+.hero-left > *:nth-child(2) { animation-delay: 0.15s; }
+.hero-left > *:nth-child(3) { animation-delay: 0.25s; }
+.hero-left > *:nth-child(4) { animation-delay: 0.35s; }
+.hero-left > *:nth-child(5) { animation-delay: 0.45s; }
+.hero-mockup { animation: fadeUp 0.7s 0.3s ease both; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    <svg width="30" height="30" viewBox="0 0 96 100" fill="none">
+  <rect x="4" y="4" width="55" height="55" rx="13" fill="none" stroke="#0F1F3D" stroke-width="3.5"/>
+  <rect x="28" y="26" width="55" height="55" rx="13" fill="none" stroke="#00C9A7" stroke-width="3.5"/>
+  <path d="M34 81 L26 94 L48 81" fill="none" stroke="#00C9A7" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>
+    <div class="nav-logo-text">shop<strong>scape</strong></div>
+  </a>
+  <div class="nav-links">
+    <a href="#features">Features</a>
+    <a href="#compare">Compare</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#faq">FAQ</a>
+  </div>
+  <div class="nav-cta">
+    <a href="#" class="btn btn-outline">Sign in</a>
+    <a href="#" class="btn btn-primary">Start free trial</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div style="max-width:1196px;margin:0 auto">
+  <div class="hero">
+    <div class="hero-left">
+      <div class="hero-badge"><div class="hero-badge-dot"></div> Now with AI shopping assistant</div>
+      <h1>Run your shop.<br/>Not your <em>inbox.</em></h1>
+      <p class="hero-sub">ShopScape gives solo ecommerce sellers one platform for AI customer support, profit tracking, and B2B invoicing — for $15/month flat. Works with Shopify, WooCommerce, and more.</p>
+      <div class="hero-actions">
+        <a href="#" class="btn btn-teal btn-lg">Start free — no card needed</a>
+        <a href="#features" class="btn btn-outline btn-lg">See how it works</a>
+      </div>
+      <div class="hero-proof">
+        <div class="proof-avatars">
+          <div class="proof-avatar" style="background:#EEF2FF;color:#3730A3">SM</div>
+          <div class="proof-avatar" style="background:#E8F8F5;color:#065F46">JO</div>
+          <div class="proof-avatar" style="background:#FFFBEB;color:#92400E">TB</div>
+          <div class="proof-avatar" style="background:#FEE2E2;color:#991B1B">PN</div>
+        </div>
+        <div class="proof-text"><strong>240+ sellers</strong> already on the waitlist</div>
+      </div>
+    </div>
+
+    <div class="hero-mockup">
+      <div class="mock-header">
+        <div class="mock-logo">
+          <svg width="20" height="20" viewBox="0 0 96 100" fill="none">
+  <rect x="4" y="4" width="55" height="55" rx="13" fill="none" stroke="#ffffff" stroke-width="3"/>
+  <rect x="28" y="26" width="55" height="55" rx="13" fill="none" stroke="#00C9A7" stroke-width="3"/>
+  <path d="M34 81 L26 94 L48 81" fill="none" stroke="#00C9A7" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>
+          <div class="mock-logo-text">shop<strong>scape</strong></div>
+        </div>
+        <div class="mock-pill">AI: ON</div>
+      </div>
+      <div class="mock-stats">
+        <div class="mock-stat">
+          <div class="mock-stat-label">Net profit</div>
+          <div class="mock-stat-val">$4,820</div>
+          <div class="mock-stat-delta">+12.4%</div>
+        </div>
+        <div class="mock-stat">
+          <div class="mock-stat-label">Orders</div>
+          <div class="mock-stat-val">284</div>
+          <div class="mock-stat-delta">+8 today</div>
+        </div>
+        <div class="mock-stat">
+          <div class="mock-stat-label">AI resolved</div>
+          <div class="mock-stat-val">97%</div>
+          <div class="mock-stat-delta">auto</div>
+        </div>
+      </div>
+      <div class="mock-card">
+        <div class="mock-card-title">Revenue this week</div>
+        <div class="mock-bars">
+          <div class="mock-bar" style="height:55%"></div>
+          <div class="mock-bar" style="height:72%"></div>
+          <div class="mock-bar" style="height:45%"></div>
+          <div class="mock-bar" style="height:85%"></div>
+          <div class="mock-bar hi" style="height:100%"></div>
+          <div class="mock-bar" style="height:60%"></div>
+          <div class="mock-bar" style="height:38%"></div>
+        </div>
+      </div>
+      <div class="mock-card">
+        <div class="mock-card-title">Support inbox</div>
+        <div class="mock-inbox-item">
+          <div class="mock-inbox-av" style="background:#EEF2FF;color:#3730A3">SM</div>
+          <div class="mock-inbox-text">
+            <div class="mock-inbox-name">Where is my order? It's been 5 days...</div>
+            <div class="mock-inbox-preview">Shopify · 2m ago</div>
+          </div>
+          <div class="mock-badge mb-amber">Open</div>
+        </div>
+        <div class="mock-inbox-item">
+          <div class="mock-inbox-av" style="background:#E8F8F5;color:#065F46">TB</div>
+          <div class="mock-inbox-text">
+            <div class="mock-inbox-name">Can you confirm order #4818 shipped?</div>
+            <div class="mock-inbox-preview">Etsy · 1h ago</div>
+          </div>
+          <div class="mock-badge mb-green">AI resolved</div>
+        </div>
+        <div class="mock-inbox-item">
+          <div class="mock-inbox-av" style="background:#FEE2E2;color:#ef4444">PN</div>
+          <div class="mock-inbox-text">
+            <div class="mock-inbox-name">I received the wrong item...</div>
+            <div class="mock-inbox-preview">Shopify · 3h ago</div>
+          </div>
+          <div class="mock-badge mb-red">Escalated</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ORBIT SECTION -->
+<div style="background:#F6F8FA;border-top:0.5px solid #E8EAED;border-bottom:0.5px solid #E8EAED;padding:80px 48px">
+<style>
+.orb-wrap{max-width:900px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.orb-left{}
+.orb-eyebrow{font-size:10px;font-weight:600;letter-spacing:3px;color:#00A98C;text-transform:uppercase;margin-bottom:14px}
+.orb-heading{font-size:36px;font-weight:300;color:#0F1F3D;letter-spacing:-1px;line-height:1.1;margin-bottom:12px}
+.orb-heading strong{font-weight:700}
+.orb-heading em{font-style:italic;color:#00A98C;font-weight:300}
+.orb-desc{font-size:14px;font-weight:300;color:#6B7A99;line-height:1.75;max-width:340px}
+.orb-stage{position:relative;width:360px;height:360px;margin:0 auto;flex-shrink:0}
+.orb-glow{position:absolute;width:150px;height:150px;border-radius:50%;top:50%;left:50%;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(0,201,167,0.15) 0%,transparent 70%);animation:orbgp 4s ease-in-out infinite;pointer-events:none;z-index:0}
+@keyframes orbgp{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-50%) scale(1.2)}}
+.orb-ring-svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.orb-ring-c{fill:none;stroke:rgba(15,31,61,0.1);stroke-width:1.5;stroke-dasharray:5 5;stroke-dashoffset:870;animation:orbdr 1.4s 0.5s ease forwards}
+@keyframes orbdr{to{stroke-dashoffset:0}}
+.orb-line-svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+.orb-line{fill:none;stroke:#00C9A7;stroke-width:1.2;stroke-dasharray:140;stroke-dashoffset:140;opacity:0;transition:stroke-dashoffset 0.28s ease,opacity 0.22s ease}
+.orb-line.orb-sh{stroke-dashoffset:0;opacity:1}
+.orb-orbit{position:absolute;width:260px;height:260px;top:50%;left:50%;transform:translate(-50%,-50%);animation:orbsp 22s linear infinite;animation-play-state:paused;z-index:6}
+.orb-orbit.orb-go{animation-play-state:running}
+@keyframes orbsp{from{transform:translate(-50%,-50%) rotate(0deg)}to{transform:translate(-50%,-50%) rotate(360deg)}}
+.orb-ib{position:absolute;width:50px;height:50px;border-radius:50%;background:#fff;border:0.5px solid #E8EAED;display:flex;align-items:center;justify-content:center;top:50%;left:50%;transform:translate(-50%,-50%);opacity:0;cursor:pointer;transition:box-shadow 0.2s,border-color 0.2s;box-shadow:0 2px 10px rgba(15,31,61,0.07)}
+.orb-ib:hover{box-shadow:0 4px 20px rgba(15,31,61,0.13);border-color:#00C9A7;z-index:15}
+.orb-ib svg{animation:orbcs 22s linear infinite;animation-play-state:paused}
+.orb-ib svg.orb-go{animation-play-state:running}
+@keyframes orbcs{from{transform:rotate(0deg)}to{transform:rotate(-360deg)}}
+.orb-float-lbl{position:absolute;font-size:10px;font-weight:600;color:#0F1F3D;white-space:nowrap;pointer-events:none;background:#fff;padding:4px 10px;border-radius:6px;border:0.5px solid #E8EAED;box-shadow:0 2px 10px rgba(15,31,61,0.08);opacity:0;transition:opacity 0.18s;transform:translateX(-50%);z-index:30;letter-spacing:0.2px}
+.orb-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) scale(0);z-index:20;width:58px;height:58px;border-radius:16px;background:#fff;border:0.5px solid #E8EAED;box-shadow:0 4px 20px rgba(15,31,61,0.1);display:flex;align-items:center;justify-content:center;opacity:0;transition:box-shadow 0.25s}
+.orb-cring{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:16px;border:1.5px solid rgba(0,201,167,0.4);opacity:0;pointer-events:none;z-index:19}
+.orb-cring.orb-beat{animation:orbbeat 1.2s ease-out forwards}
+@keyframes orbbeat{0%{opacity:0.8;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-50%) scale(2.4)}}
+</style>
+
+<div class="orb-wrap">
+  <div class="orb-left">
+    <div class="orb-eyebrow">Omnichannel</div>
+    <div class="orb-heading"><strong>One conversation.</strong><br/><em>Everywhere.</em></div>
+    <div class="orb-desc">Your AI agent handles every message the moment it arrives — across every channel your customers use, with full order context behind every reply. Hover each channel to explore.</div>
+  </div>
+
+  <div class="orb-stage" id="orb-stage">
+    <div class="orb-glow"></div>
+    <!-- ring SVG: stage is 360x360, center at 180,180, radius 130 -->
+    <svg class="orb-ring-svg" viewBox="0 0 360 360">
+      <circle class="orb-ring-c" cx="180" cy="180" r="130"/>
+    </svg>
+    <!-- spoke lines from center(180,180) to each icon final position -->
+    <!-- angles: 270,330,30,90,150,210 → positions at r=130 from center -->
+    <!-- 270°: (180, 50)  330°: (293, 115)  30°: (293, 245)  90°: (180, 310)  150°: (67, 245)  210°: (67, 115) -->
+    <svg class="orb-line-svg" viewBox="0 0 360 360">
+      <line id="orbl0" class="orb-line" x1="180" y1="180" x2="180" y2="50"/>
+      <line id="orbl1" class="orb-line" x1="180" y1="180" x2="293" y2="115"/>
+      <line id="orbl2" class="orb-line" x1="180" y1="180" x2="293" y2="245"/>
+      <line id="orbl3" class="orb-line" x1="180" y1="180" x2="180" y2="310"/>
+      <line id="orbl4" class="orb-line" x1="180" y1="180" x2="67" y2="245"/>
+      <line id="orbl5" class="orb-line" x1="180" y1="180" x2="67" y2="115"/>
+    </svg>
+    <div class="orb-orbit" id="orb-orbit">
+      <div class="orb-ib" id="orb-ib0" data-label="Instagram DMs">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#833AB4" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="#833AB4" stroke="none"/></svg>
+      </div>
+      <div class="orb-ib" id="orb-ib1" data-label="WhatsApp">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#25D366" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg>
+      </div>
+      <div class="orb-ib" id="orb-ib2" data-label="Email">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#EA4335" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+      </div>
+      <div class="orb-ib" id="orb-ib3" data-label="Shopify">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0F1F3D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+      </div>
+      <div class="orb-ib" id="orb-ib4" data-label="WooCommerce">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7C3AED" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 001.99 1.61h9.72a2 2 0 001.99-1.61l1.57-8.39H6"/></svg>
+      </div>
+      <div class="orb-ib" id="orb-ib5" data-label="SMS">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#00A98C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.08 1.18 2 2 0 012.07 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.07 7.91a16 16 0 006.02 6.02l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+      </div>
+    </div>
+    <div class="orb-cring" id="orb-cring"></div>
+    <!-- single floating label — positioned by JS, always upright -->
+    <div class="orb-float-lbl" id="orb-float-lbl"></div>
+    <div class="orb-center" id="orb-center">
+      <svg width="26" height="26" viewBox="0 0 84 84" fill="none">
+  <rect x="4" y="4" width="46" height="46" rx="11" fill="none" stroke="#0F1F3D" stroke-width="3.5"/>
+  <rect x="24" y="22" width="46" height="46" rx="11" fill="none" stroke="#00C9A7" stroke-width="3.5"/>
+</svg>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var ANGS=[270,330,30,90,150,210];
+  var RO=130;
+  var finals=ANGS.map(function(a){var r=a*Math.PI/180;return{x:Math.round(RO*Math.cos(r)),y:Math.round(RO*Math.sin(r))};});
+
+  var ce=document.getElementById('orb-center');
+  setTimeout(function(){
+    ce.style.transition='transform 0.55s cubic-bezier(0.34,1.56,0.64,1),opacity 0.3s';
+    ce.style.opacity='1';ce.style.transform='translate(-50%,-50%) scale(1)';
+    setTimeout(function(){orbBeat();},700);
+  },400);
+
+  setTimeout(function(){
+    var ibs=document.querySelectorAll('.orb-ib');
+    ibs.forEach(function(ib){ib.style.opacity='1';});
+    setTimeout(function(){
+      ibs.forEach(function(ib,i){
+        var f=finals[i];
+        ib.style.transition='transform 0.65s cubic-bezier(0.34,1.4,0.64,1),box-shadow 0.2s,border-color 0.2s';
+        ib.style.transform='translate(calc(-50% + '+f.x+'px),calc(-50% + '+f.y+'px))';
+      });
+      setTimeout(function(){
+        document.getElementById('orb-orbit').classList.add('orb-go');
+        document.querySelectorAll('.orb-ib svg').forEach(function(s){s.classList.add('orb-go');});
+      },700);
+    },50);
+  },1000);
+
+  function orbBeat(){
+    var cr=document.getElementById('orb-cring');
+    cr.classList.remove('orb-beat');void cr.offsetWidth;cr.classList.add('orb-beat');
+  }
+  setInterval(orbBeat,4000);
+
+  var ibs=document.querySelectorAll('.orb-ib');
+  var aoi=-1;
+  var floatLbl=document.getElementById('orb-float-lbl');
+  var stage=document.getElementById('orb-stage');
+
+  ibs.forEach(function(btn,i){
+    btn.addEventListener('mouseenter',function(){
+      document.getElementById('orb-orbit').style.animationPlayState='paused';
+      document.querySelectorAll('.orb-ib svg.orb-go').forEach(function(s){s.style.animationPlayState='paused';});
+      ibs.forEach(function(b){if(b!==btn)b.style.opacity='0.3';});
+      if(aoi>=0)document.getElementById('orbl'+aoi).classList.remove('orb-sh');
+      aoi=i;
+      document.getElementById('orbl'+i).classList.add('orb-sh');
+
+      // position floating label relative to stage
+      var btnRect=btn.getBoundingClientRect();
+      var stageRect=stage.getBoundingClientRect();
+      var cx=btnRect.left - stageRect.left + btnRect.width/2;
+      var cy=btnRect.bottom - stageRect.top + 10;
+      floatLbl.textContent=btn.dataset.label;
+      floatLbl.style.left=cx+'px';
+      floatLbl.style.top=cy+'px';
+      floatLbl.style.opacity='1';
+    });
+    btn.addEventListener('mouseleave',function(){
+      ibs.forEach(function(b){b.style.opacity='1';});
+      document.getElementById('orbl'+i).classList.remove('orb-sh');
+      floatLbl.style.opacity='0';
+      aoi=-1;
+      document.getElementById('orb-orbit').style.animationPlayState='running';
+      document.querySelectorAll('.orb-ib svg.orb-go').forEach(function(s){s.style.animationPlayState='running';});
+    });
+  });
+})();
+</script>
+</div>
+
+<!-- FEATURES -->
+<section id="features" style="padding-bottom:96px">
+<style>
+.ftabs-outer{position:relative;width:fit-content;border-bottom:1px solid #E8EAED;margin-bottom:40px}
+.ftabs{display:flex;gap:0;position:relative}
+.ftab{position:relative;padding:14px 32px 14px 0;margin-right:32px;font-size:13px;font-weight:400;color:#9CA3AF;cursor:pointer;user-select:none;white-space:nowrap;letter-spacing:0px;transition:color 0.22s ease,transform 0.18s ease;display:flex;align-items:center;gap:9px}
+.ftab:last-child{margin-right:0;padding-right:0}
+.ftab:hover{color:#4B5563;transform:translateY(-1px)}
+.ftab.fon{color:#0F1F3D;font-weight:600;letter-spacing:-0.2px}
+.ftab-n{font-size:10px;font-weight:500;color:#D1D5DB;transition:color 0.22s}
+.ftab.fon .ftab-n{color:#00C9A7}
+.ftab:hover .ftab-n{color:#9CA3AF}
+.funderline{position:absolute;bottom:-1px;height:2.5px;background:#00C9A7;border-radius:2px 2px 0 0;transition:left 0.32s cubic-bezier(0.4,0,0.2,1),width 0.32s cubic-bezier(0.4,0,0.2,1);pointer-events:none}
+.fpanel{display:grid;grid-template-columns:44px 1fr 1fr;border:1px solid var(--border);border-radius:22px;overflow:hidden;box-shadow:0 8px 48px rgba(15,31,61,0.07)}
+.fdots{background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;border-right:1px solid #f0f2f5}
+.fdot{width:8px;height:8px;border-radius:50%;background:#dde0e5;cursor:pointer;transition:all 0.25s}
+.fdot.fon{background:#0F1F3D;transform:scale(1.25)}
+.fdot:hover:not(.fon){background:#aab0bb}
+.fpleft{padding:52px 44px;background:#fff;display:flex;flex-direction:column;justify-content:center}
+.fpright{background:#0F1F3D;padding:36px 32px;position:relative;overflow:hidden;display:flex;flex-direction:column;min-height:460px}
+.fpright::before{content:'';position:absolute;top:-80px;right:-80px;width:280px;height:280px;background:radial-gradient(circle,rgba(0,201,167,0.11) 0%,transparent 65%);border-radius:50%;animation:forb 5s ease-in-out infinite;pointer-events:none}
+.fpright::after{content:'';position:absolute;bottom:-60px;left:-40px;width:200px;height:200px;background:radial-gradient(circle,rgba(0,201,167,0.07) 0%,transparent 65%);border-radius:50%;animation:forb 6s 2s ease-in-out infinite;pointer-events:none}
+@keyframes forb{0%,100%{transform:scale(1)}50%{transform:scale(1.15)}}
+.fnum{font-size:9px;font-weight:600;color:#c5cdd8;letter-spacing:2.5px;text-transform:uppercase;margin-bottom:18px}
+.ftitle{font-family:'DM Serif Display',serif;font-size:32px;font-weight:400;color:#0F1F3D;line-height:1.15;letter-spacing:-0.5px;margin-bottom:14px}
+.ftitle em{font-style:italic;color:#00A98C}
+.fdesc{font-size:13.5px;font-weight:300;color:#6B7A99;line-height:1.8;margin-bottom:28px}
+.flist{display:flex;flex-direction:column;gap:12px;margin-bottom:28px}
+.fitem{display:flex;align-items:center;gap:11px;font-size:12.5px;color:#374151}
+.fchk{width:20px;height:20px;border-radius:6px;background:#E8F8F5;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:transform 0.2s,background 0.2s}
+.fitem:hover .fchk{transform:scale(1.1);background:#d0f2ea}
+.flink{font-size:12px;font-weight:600;color:#00A98C;cursor:pointer;display:inline-flex;align-items:center;gap:5px;transition:gap 0.2s}
+.flink:hover{gap:9px}
+.fmlbl{font-size:9px;font-weight:600;letter-spacing:3px;color:rgba(255,255,255,0.2);text-transform:uppercase;margin-bottom:16px;position:relative;z-index:2}
+.fmbody{position:relative;z-index:2;flex:1;display:flex;flex-direction:column}
+.firow{display:flex;align-items:center;gap:10px;padding:10px 11px;border-radius:12px;cursor:pointer;transition:background 0.2s;position:relative;margin-bottom:3px}
+.firow:hover{background:rgba(255,255,255,0.05)}
+.fiav{width:32px;height:32px;border-radius:50%;font-size:9px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:transform 0.2s}
+.firow:hover .fiav{transform:scale(1.1)}
+.fibody{flex:1;min-width:0}
+.finame{font-size:11px;font-weight:600;color:#fff;margin-bottom:2px}
+.fiprev{font-size:9.5px;color:rgba(255,255,255,0.3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fibadge{font-size:7.5px;font-weight:600;padding:3px 8px;border-radius:8px;flex-shrink:0}
+.fitip{position:absolute;right:8px;top:-36px;background:#fff;border-radius:8px;padding:6px 10px;font-size:9.5px;color:#0F1F3D;font-weight:500;box-shadow:0 6px 20px rgba(0,0,0,0.13);white-space:nowrap;opacity:0;transform:translateY(4px);transition:all 0.2s;pointer-events:none;z-index:10}
+.fitip::after{content:'';position:absolute;bottom:-4px;right:14px;width:8px;height:8px;background:#fff;transform:rotate(45deg)}
+.firow:hover .fitip{opacity:1;transform:translateY(0)}
+@keyframes fslidedown{from{opacity:0;transform:translateY(-12px) scaleY(0.92)}to{opacity:1;transform:translateY(0) scaleY(1)}}
+.fnewmsg{animation:fslidedown 0.38s cubic-bezier(.34,1.3,.64,1) both}
+.ftyping{display:flex;align-items:center;gap:5px;padding:8px 11px;background:rgba(0,201,167,0.08);border-radius:10px;width:fit-content;margin-bottom:8px}
+.ftdot{width:5px;height:5px;border-radius:50%;background:#00C9A7;animation:ftb 1.2s infinite}
+.ftdot:nth-child(2){animation-delay:.2s}
+.ftdot:nth-child(3){animation-delay:.4s}
+@keyframes ftb{0%,60%,100%{transform:translateY(0);opacity:.35}30%{transform:translateY(-5px);opacity:1}}
+.ftlbl{font-size:9px;color:rgba(255,255,255,0.35);margin-left:2px}
+.faibar{margin-top:auto;background:rgba(0,201,167,0.07);border:1px solid rgba(0,201,167,0.16);border-radius:11px;padding:10px 14px;display:flex;align-items:center;gap:9px}
+.faibar-t{font-size:10.5px;font-weight:500;color:#00C9A7}
+.fcnt{font-weight:700;font-size:12px;display:inline-block;transition:all 0.3s}
+.fbbl{border-radius:13px;padding:8px 13px;font-size:10.5px;line-height:1.55;margin-bottom:7px;width:fit-content;max-width:90%}
+.fbu{background:rgba(255,255,255,0.07);color:rgba(255,255,255,0.72);margin-left:auto;border-radius:13px 13px 3px 13px}
+.fba{background:rgba(0,201,167,0.1);color:rgba(255,255,255,0.8);border-radius:13px 13px 13px 3px}
+.fpc{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.07);border-radius:11px;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;margin-bottom:5px;cursor:pointer;transition:all 0.2s}
+.fpc:hover{background:rgba(255,255,255,0.08);border-color:rgba(0,201,167,0.3);transform:translateX(4px)}
+.fpn{font-size:11px;font-weight:500;color:#fff}
+.fpm{font-size:9px;color:rgba(255,255,255,0.28);margin-top:2px}
+.fpp{font-size:12px;font-weight:700;color:#00C9A7}
+.fptg{font-size:7.5px;font-weight:600;padding:2px 6px;border-radius:4px;margin-top:3px;display:block;text-align:center}
+.fph{background:rgba(255,255,255,0.04);border-radius:13px;padding:14px;margin-bottom:10px}
+.fpv{font-size:34px;font-weight:700;color:#fff;letter-spacing:-1.5px;line-height:1}
+.fpd{font-size:10.5px;font-weight:500;color:#00C9A7;margin-top:4px}
+.fbrs{display:flex;align-items:flex-end;gap:5px;height:54px;margin-top:12px}
+.fbr{flex:1;border-radius:4px 4px 0 0;background:rgba(255,255,255,0.06);height:0;transition:height 0.55s cubic-bezier(.34,1.4,.64,1)}
+.fbr.fhi{background:#00C9A7}
+.fg2{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:10px}
+.fps{background:rgba(255,255,255,0.04);border-radius:9px;padding:10px 12px;transition:background 0.2s}
+.fps:hover{background:rgba(255,255,255,0.07)}
+.fpsl{font-size:8.5px;color:rgba(255,255,255,0.28);margin-bottom:3px;text-transform:uppercase;letter-spacing:.5px}
+.fpsv{font-size:17px;font-weight:600;color:#fff}
+.fins{background:rgba(0,201,167,0.06);border:1px solid rgba(0,201,167,0.14);border-radius:11px;padding:11px 13px}
+.finsh{font-size:8.5px;font-weight:600;color:#00C9A7;letter-spacing:1.5px;margin-bottom:4px;text-transform:uppercase}
+.finst{font-size:10.5px;color:rgba(255,255,255,0.45);line-height:1.65}
+.finv2{background:rgba(255,255,255,0.04);border-radius:13px;padding:14px;margin-bottom:8px}
+.finv2top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px}
+.finv2tol{font-size:8.5px;color:rgba(255,255,255,0.25);margin-bottom:3px;text-transform:uppercase;letter-spacing:.5px}
+.finv2co{font-size:12px;font-weight:600;color:#fff}
+.finv2eml{font-size:9px;color:rgba(255,255,255,0.22);margin-top:2px}
+.finv2r{text-align:right}
+.finv2ref{font-size:8.5px;color:rgba(255,255,255,0.25);margin-bottom:3px}
+.finv2tot{font-size:24px;font-weight:700;color:#fff;letter-spacing:-.5px}
+.finv2l{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid rgba(255,255,255,0.06);font-size:9.5px}
+.finv2l:last-of-type{border:none}
+.finv2ll{color:rgba(255,255,255,0.38)}
+.finv2lr{color:#fff;font-weight:500}
+.finv2st{display:inline-flex;align-items:center;gap:6px;background:rgba(0,201,167,0.1);border:1px solid rgba(0,201,167,0.18);border-radius:8px;padding:6px 12px;font-size:10.5px;font-weight:600;color:#00C9A7;margin-top:10px}
+.finv2stats{display:flex;gap:7px}
+.finv2stat{flex:1;background:rgba(255,255,255,0.03);border-radius:9px;padding:9px;text-align:center;transition:background 0.2s}
+.finv2stat:hover{background:rgba(255,255,255,0.06)}
+.finv2statl{font-size:8.5px;color:rgba(255,255,255,0.25);margin-bottom:3px;text-transform:uppercase;letter-spacing:.5px}
+.finv2statv{font-size:17px;font-weight:600;color:#fff}
+.fpleft>*{opacity:0;transform:translateY(8px);transition:opacity 0.3s,transform 0.3s}
+.fpleft.fshow>*:nth-child(1){opacity:1;transform:none;transition-delay:0.03s}
+.fpleft.fshow>*:nth-child(2){opacity:1;transform:none;transition-delay:0.09s}
+.fpleft.fshow>*:nth-child(3){opacity:1;transform:none;transition-delay:0.15s}
+.fpleft.fshow>*:nth-child(4){opacity:1;transform:none;transition-delay:0.21s}
+.fpleft.fshow>*:nth-child(5){opacity:1;transform:none;transition-delay:0.27s}
+.fmbody>*{opacity:0;transform:translateY(6px);transition:opacity 0.3s,transform 0.3s}
+.fpright.fshow .fmbody>*:nth-child(1){opacity:1;transform:none;transition-delay:0.06s}
+.fpright.fshow .fmbody>*:nth-child(2){opacity:1;transform:none;transition-delay:0.12s}
+.fpright.fshow .fmbody>*:nth-child(3){opacity:1;transform:none;transition-delay:0.18s}
+.fpright.fshow .fmbody>*:nth-child(4){opacity:1;transform:none;transition-delay:0.24s}
+.fpright.fshow .fmbody>*:nth-child(5){opacity:1;transform:none;transition-delay:0.3s}
+.fpright.fshow .fmbody>*:nth-child(6){opacity:1;transform:none;transition-delay:0.36s}
+</style>
+
+  <div class="section-eyebrow">Everything in one place</div>
+  <h2>Built for how sellers<br/>actually <em>work.</em></h2>
+  <p class="section-sub" style="margin-bottom:40px">Four tools that talk to each other. One price. No juggling subscriptions, no switching tabs, no guessing your numbers.</p>
+
+  <div class="ftabs-outer">
+    <div class="ftabs" id="ftabs">
+      <div class="ftab fon" data-fkey="support"><span class="ftab-n">01</span>AI support</div>
+      <div class="ftab" data-fkey="shopping"><span class="ftab-n">02</span>Shopping assistant</div>
+      <div class="ftab" data-fkey="profit"><span class="ftab-n">03</span>Profit dashboard</div>
+      <div class="ftab" data-fkey="invoicing"><span class="ftab-n">04</span>B2B invoicing</div>
+    </div>
+    <div class="funderline" id="funderline"></div>
+  </div>
+
+  <div class="fpanel">
+    <div class="fdots" id="fdots">
+      <div class="fdot fon" data-fkey="support"></div>
+      <div class="fdot" data-fkey="shopping"></div>
+      <div class="fdot" data-fkey="profit"></div>
+      <div class="fdot" data-fkey="invoicing"></div>
+    </div>
+    <div class="fpleft" id="fpleft"></div>
+    <div class="fpright" id="fpright">
+      <div class="fmlbl" id="fmlbl"></div>
+      <div class="fmbody" id="fmbody"></div>
+    </div>
+  </div>
+
+  <script>
+  (function(){
+    var FKEYS=["support","shopping","profit","invoicing"];
+    var FAUTO=5000;
+    var fcur="support";
+    var fautoT=null;
+    var finboxT=null;
+    var fmsgIdx=0;
+    var FEXTRA=[
+      {i:"MR",bg:"#F3E8FF",c:"#7C3AED",n:"Marcus Reid",p:"Is the ceramic set available in blue?",b:"Waiting",bs:"background:rgba(251,191,36,0.15);color:#F59E0B",t:"AI drafting reply..."},
+      {i:"AK",bg:"#ECFDF5",c:"#059669",n:"Aisha Khan",p:"Can I change my delivery address?",b:"AI resolved",bs:"background:rgba(0,201,167,0.15);color:#00C9A7",t:"Replied in 0.9s"},
+      {i:"RB",bg:"#FEF3C7",c:"#D97706",n:"Ryan Brooks",p:"What is your refund policy?",b:"AI resolved",bs:"background:rgba(0,201,167,0.15);color:#00C9A7",t:"Replied in 1.1s"},
+      {i:"JL",bg:"#EFF6FF",c:"#2563EB",n:"Jade Liu",p:"Do you ship internationally?",b:"AI resolved",bs:"background:rgba(0,201,167,0.15);color:#00C9A7",t:"Replied in 0.7s"}
+    ];
+    var FDATA={
+      support:{num:"01 — Always on",title:"AI that handles<br/>support <em>for you.</em>",desc:"Your AI agent reads live order data and replies to every customer message instantly — across every channel, around the clock, in your brand voice.",bullets:["Shopify & WooCommerce order awareness","Instagram DMs, WhatsApp & email","Smart escalation when unsure","Fully customisable tone & voice"],link:"See the inbox in action",label:"Live inbox",
+        mock:function(){return "<div id=\"filist\"><div class=\"firow\"><div class=\"fiav\" style=\"background:#EEF2FF;color:#3730A3\">SM</div><div class=\"fibody\"><div class=\"finame\">Sarah Mitchell</div><div class=\"fiprev\">Where is my order? It's been 5 days...</div></div><div class=\"fibadge\" style=\"background:rgba(251,191,36,0.15);color:#F59E0B\">Waiting</div><div class=\"fitip\">AI drafting reply...</div></div><div class=\"ftyping\"><div class=\"ftdot\"></div><div class=\"ftdot\"></div><div class=\"ftdot\"></div><div class=\"ftlbl\">AI replying to Sarah</div></div><div class=\"firow\"><div class=\"fiav\" style=\"background:#E8F8F5;color:#065F46\">TB</div><div class=\"fibody\"><div class=\"finame\">Tom Brennan</div><div class=\"fiprev\">Confirm order #4818 shipped?</div></div><div class=\"fibadge\" style=\"background:rgba(0,201,167,0.15);color:#00C9A7\">AI resolved</div><div class=\"fitip\">Replied in 1.2s</div></div><div class=\"firow\"><div class=\"fiav\" style=\"background:#FEE2E2;color:#ef4444\">PN</div><div class=\"fibody\"><div class=\"finame\">Priya Nair</div><div class=\"fiprev\">I received the wrong item</div></div><div class=\"fibadge\" style=\"background:rgba(220,38,38,0.1);color:#F87171\">Escalated</div><div class=\"fitip\">Needs your attention</div></div><div class=\"firow\"><div class=\"fiav\" style=\"background:#FFFBEB;color:#92400E\">LK</div><div class=\"fibody\"><div class=\"finame\">Laura Kim</div><div class=\"fiprev\">Bulk pricing for 50+ orders?</div></div><div class=\"fibadge\" style=\"background:rgba(0,201,167,0.15);color:#00C9A7\">AI resolved</div><div class=\"fitip\">Replied in 0.8s</div></div></div><div class=\"faibar\"><svg width=\"15\" height=\"15\" viewBox=\"0 0 80 80\" fill=\"none\"><rect x=\"2\" y=\"2\" width=\"46\" height=\"46\" rx=\"11\" stroke=\"#00C9A7\" stroke-width=\"6\"/><rect x=\"28\" y=\"24\" width=\"46\" height=\"46\" rx=\"11\" stroke=\"#00C9A7\" stroke-width=\"6\"/></svg><div class=\"faibar-t\">AI handled <span class=\"fcnt\" id=\"fcnt\">7</span> of 9 today without you</div></div>";}
+      },
+      shopping:{num:"02 — Convert more",title:"A sales assistant<br/>that never <em>sleeps.</em>",desc:"Embedded in your store, it recommends products, answers stock and shipping questions, and nudges every shopper toward a purchase — automatically.",bullets:["Live Q&A from your product catalogue","Personalised picks based on browsing","Upsell & cross-sell on autopilot","Works on web, Instagram & WhatsApp","Zero-code — live in minutes"],link:"See it in your store",label:"Shopping assistant",
+        mock:function(){return "<div class=\"fbbl fbu\">Do you have anything for a home office?</div><div class=\"fbbl fba\">Sure — here are a few things trending right now.</div><div class=\"fpc\"><div><div class=\"fpn\">Ceramic desk organiser</div><div class=\"fpm\">In stock · Ships in 2 days</div></div><div style=\"text-align:right\"><div class=\"fpp\">$34</div><div class=\"fptg\" style=\"background:rgba(0,201,167,0.12);color:#00C9A7\">Popular</div></div></div><div class=\"fpc\"><div><div class=\"fpn\">Linen mousepad — large</div><div class=\"fpm\">Only 3 left in stock</div></div><div style=\"text-align:right\"><div class=\"fpp\">$28</div></div></div><div class=\"fpc\"><div><div class=\"fpn\">Walnut pen holder</div><div class=\"fpm\">Bestseller · In stock</div></div><div style=\"text-align:right\"><div class=\"fpp\">$22</div><div class=\"fptg\" style=\"background:rgba(251,191,36,0.12);color:#F59E0B\">Bestseller</div></div></div><div class=\"fbbl fba\" style=\"font-size:10px;color:rgba(255,255,255,0.38)\">Want me to bundle all three?</div>";}
+      },
+      profit:{num:"03 — Know your numbers",title:"Real profit, not<br/>just <em>revenue.</em>",desc:"See what you actually keep after every fee — platform charges, payment processing, shipping. Then let AI tell you exactly what to do about it.",bullets:["All platforms combined in one view","Every fee deducted automatically","Plain-English AI monthly insights","Platform-by-platform margin breakdown"],link:"Explore the dashboard",label:"April 2026",
+        mock:function(){return "<div class=\"fph\"><div style=\"font-size:9px;color:rgba(255,255,255,0.28);margin-bottom:5px;letter-spacing:1.5px;text-transform:uppercase\">Net profit</div><div class=\"fpv\">$4,820</div><div class=\"fpd\">+12.4% vs last month</div><div class=\"fbrs\" id=\"fbrs\"><div class=\"fbr\" data-h=\"55\"></div><div class=\"fbr\" data-h=\"65\"></div><div class=\"fbr\" data-h=\"42\"></div><div class=\"fbr\" data-h=\"78\"></div><div class=\"fbr fhi\" data-h=\"100\"></div><div class=\"fbr\" data-h=\"60\"></div><div class=\"fbr\" data-h=\"36\"></div></div></div><div class=\"fg2\"><div class=\"fps\"><div class=\"fpsl\">Revenue</div><div class=\"fpsv\">$9,140</div></div><div class=\"fps\"><div class=\"fpsl\">Margin</div><div class=\"fpsv\" style=\"color:#00C9A7\">52.7%</div></div></div><div class=\"fins\"><div class=\"finsh\">AI insight</div><div class=\"finst\">Your Shopify margin is 58% vs 41% on WooCommerce. Shifting ad spend to Shopify could add ~$340/month.</div></div>";}
+      },
+      invoicing:{num:"04 — Get paid faster",title:"Invoicing that<br/>follows <em>up itself.</em>",desc:"Create professional invoices in seconds. ShopScape tracks every payment and nudges clients automatically — so you never have to chase.",bullets:["Professional branded templates","Wholesale & bulk order support","Automatic payment follow-ups","PDF export and direct email delivery"],link:"See an invoice",label:"Invoice #042",
+        mock:function(){return "<div class=\"finv2\"><div class=\"finv2top\"><div><div class=\"finv2tol\">Bill to</div><div class=\"finv2co\">Bloom &amp; Co. Wholesale</div><div class=\"finv2eml\">bloom@co.com</div></div><div class=\"finv2r\"><div class=\"finv2ref\">INV-042 · Apr 30 2026</div><div class=\"finv2tot\">$1,240</div></div></div><div style=\"border-top:1px solid rgba(255,255,255,0.07);padding-top:9px\"><div class=\"finv2l\"><div class=\"finv2ll\">Ceramic mug set x20</div><div class=\"finv2lr\">$680.00</div></div><div class=\"finv2l\"><div class=\"finv2ll\">Linen tote bag x30</div><div class=\"finv2lr\">$420.00</div></div><div class=\"finv2l\"><div class=\"finv2ll\">Shipping &amp; handling</div><div class=\"finv2lr\">$140.00</div></div></div><div class=\"finv2st\"><svg width=\"10\" height=\"10\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#00C9A7\" stroke-width=\"3\" stroke-linecap=\"round\"><polyline points=\"20 6 9 17 4 12\"/></svg>Payment received</div></div><div class=\"finv2stats\"><div class=\"finv2stat\"><div class=\"finv2statl\">Sent</div><div class=\"finv2statv\">12</div></div><div class=\"finv2stat\"><div class=\"finv2statl\">Paid</div><div class=\"finv2statv\" style=\"color:#00C9A7\">9</div></div><div class=\"finv2stat\"><div class=\"finv2statl\">Pending</div><div class=\"finv2statv\" style=\"color:#F59E0B\">3</div></div></div>";}
+      }
+    };
+    function fbuildLeft(k){
+      var d=FDATA[k];
+      var bl=d.bullets.map(function(b){return "<div class=\"fitem\"><div class=\"fchk\"><svg width=\"10\" height=\"10\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#00C9A7\" stroke-width=\"3\" stroke-linecap=\"round\"><polyline points=\"20 6 9 17 4 12\"/></svg></div>"+b+"</div>";}).join("");
+      return "<div class=\"fnum\">"+d.num+"</div><div class=\"ftitle\">"+d.title+"</div><div class=\"fdesc\">"+d.desc+"</div><div class=\"flist\">"+bl+"</div><div class=\"flink\">"+d.link+" &#8594;</div>";
+    }
+    function fmoveUnderline(k){
+      var te=document.querySelector(".ftab[data-fkey='"+k+"']");
+      var tw=document.getElementById("ftabs");
+      if(!te||!tw)return;
+      var u=document.getElementById("funderline");
+      var tr=tw.getBoundingClientRect();
+      var er=te.getBoundingClientRect();
+      var st=window.getComputedStyle(te);
+      var pr=parseFloat(st.paddingRight)+parseFloat(st.marginRight);
+      u.style.left=(er.left-tr.left)+"px";
+      u.style.width=(er.width-pr)+"px";
+    }
+    function fupdateDots(k){
+      document.querySelectorAll(".fdot").forEach(function(d){d.classList.toggle("fon",d.dataset.fkey===k);});
+      document.querySelectorAll(".ftab").forEach(function(t){t.classList.toggle("fon",t.dataset.fkey===k);});
+    }
+    function fanimBars(){
+      var bars=document.querySelectorAll("#fbrs .fbr");
+      if(!bars.length)return;
+      bars.forEach(function(b){b.style.height="0%";});
+      setTimeout(function(){bars.forEach(function(b,i){setTimeout(function(){b.style.height=b.dataset.h+"%";},i*60);});},80);
+    }
+    function faddMsg(){
+      var il=document.getElementById("filist");
+      if(!il)return;
+      var m=FEXTRA[fmsgIdx%FEXTRA.length];fmsgIdx++;
+      var rows=il.querySelectorAll(".firow");
+      if(rows.length>=5){var old=rows[rows.length-1];old.style.transition="opacity 0.25s,transform 0.25s";old.style.opacity="0";old.style.transform="translateX(8px)";setTimeout(function(){if(old.parentNode)old.parentNode.removeChild(old);},280);}
+      var d=document.createElement("div");
+      d.className="firow fnewmsg";
+      d.innerHTML="<div class=\"fiav\" style=\"background:"+m.bg+";color:"+m.c+"\">"+m.i+"</div><div class=\"fibody\"><div class=\"finame\">"+m.n+"</div><div class=\"fiprev\">"+m.p+"</div></div><div class=\"fibadge\" style=\""+m.bs+"\">"+m.b+"</div><div class=\"fitip\">"+m.t+"</div>";
+      var tw=il.querySelector(".ftyping");
+      if(tw)il.insertBefore(d,tw);else il.prepend(d);
+      if(m.b==="AI resolved"){var c=document.getElementById("fcnt");if(c){var v=parseInt(c.textContent)||7;c.style.opacity="0";c.style.transform="translateY(-4px)";setTimeout(function(){c.textContent=v+1;c.style.opacity="1";c.style.transform="none";},280);}}
+    }
+    function frender(k,instant){
+      var pl=document.getElementById("fpleft");
+      var pr=document.getElementById("fpright");
+      var ml=document.getElementById("fmlbl");
+      var mb=document.getElementById("fmbody");
+      pl.classList.remove("fshow");pr.classList.remove("fshow");
+      clearInterval(finboxT);
+      var delay=instant?0:200;
+      setTimeout(function(){
+        fcur=k;
+        pl.innerHTML=fbuildLeft(k);
+        ml.textContent=FDATA[k].label;
+        mb.innerHTML=FDATA[k].mock();
+        fupdateDots(k);
+        requestAnimationFrame(function(){requestAnimationFrame(function(){pl.classList.add("fshow");pr.classList.add("fshow");});});
+        setTimeout(function(){fmoveUnderline(k);},10);
+        if(k==="profit")setTimeout(fanimBars,300);
+        if(k==="support"){finboxT=setInterval(faddMsg,2800);}
+      },delay);
+    }
+    function fstartAuto(){
+      clearTimeout(fautoT);
+      fautoT=setTimeout(function(){
+        var idx=FKEYS.indexOf(fcur);
+        frender(FKEYS[(idx+1)%FKEYS.length],false);
+        fstartAuto();
+      },FAUTO);
+    }
+    function fmanual(k){
+      if(k===fcur)return;
+      clearTimeout(fautoT);
+      frender(k,false);
+      setTimeout(fstartAuto,200);
+    }
+    document.getElementById("ftabs").addEventListener("click",function(e){var t=e.target.closest(".ftab");if(t)fmanual(t.dataset.fkey);});
+    document.getElementById("fdots").addEventListener("click",function(e){var d=e.target.closest(".fdot");if(d)fmanual(d.dataset.fkey);});
+    frender("support",true);
+    setTimeout(function(){fmoveUnderline("support");fstartAuto();finboxT=setInterval(faddMsg,2800);},120);
+  })();
+  </script>
+</section>
+
+<!-- COMPARISON -->
+
+  <div class="comparison-inner">
+    <div class="section-eyebrow">Why ShopScape</div>
+    <h2>Other tools cost <em>hundreds.</em><br/>We cost $15.</h2>
+    <p class="section-sub">Enterprise helpdesks charge per ticket, analytics tools don't touch your support inbox, and invoicing is always a separate subscription. ShopScape was built to replace all of them.</p>
+
+    <table class="comparison-table">
+      <thead>
+        <tr>
+          <th>Feature</th>
+          <th class="highlight">ShopScape</th>
+          <th>Helpdesk tools</th>
+          <th>Analytics tools</th>
+          <th>DIY tools</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>WooCommerce integration</td>
+          <td class="highlight"><span class="check">✓</span></td>
+          <td><span class="partial">Some</span></td>
+          <td><span class="partial">Some</span></td>
+          <td><span class="cross">✗</span></td>
+        </tr>
+        <tr>
+          <td>Shopify integration</td>
+          <td class="highlight"><span class="check">✓</span></td>
+          <td><span class="check">✓</span></td>
+          <td><span class="check">✓</span></td>
+          <td><span class="partial">Manual</span></td>
+        </tr>
+        <tr>
+          <td>AI shopping assistant</td>
+          <td class="highlight"><span class="check">✓</span></td>
+          <td><span class="cross">✗</span></td>
+          <td><span class="cross">✗</span></td>
+          <td><span class="cross">✗</span></td>
+        </tr>
+        <tr>
+          <td>AI support agent</td>
+          <td class="highlight"><span class="check">✓</span></td>
+          <td><span class="partial">Add-on cost</span></td>
+          <td><span class="cross">✗</span></td>
+          <td><span class="cross">✗</span></td>
+        </tr>
+        <tr>
+          <td>Net profit dashboard</td>
+          <td class="highlight"><span class="check">✓</span></td>
+          <td><span class="cross">✗</span></td>
+          <td><span class="partial">Partial</span></td>
+          <td><span class="partial">Spreadsheet</span></td>
+        </tr>
+        <tr>
+          <td>B2B invoicing</td>
+          <td class="highlight"><span class="check">✓</span></td>
+          <td><span class="cross">✗</span></td>
+          <td><span class="cross">✗</span></td>
+          <td><span class="partial">Separate tool</span></td>
+        </tr>
+        <tr>
+          <td>Flat pricing</td>
+          <td class="highlight"><span class="check">✓ $15/mo</span></td>
+          <td><span class="cross">Per ticket</span></td>
+          <td><span class="cross">Per seat</span></td>
+          <td><span class="partial">4–6 tools</span></td>
+        </tr>
+        <tr>
+          <td>Built for solo sellers</td>
+          <td class="highlight"><span class="check">✓</span></td>
+          <td><span class="cross">✗ Teams</span></td>
+          <td><span class="cross">✗ Teams</span></td>
+          <td><span class="cross">✗</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- PRICING -->
+<section id="pricing" style="padding:96px 48px;background:#fff">
+<style>
+.px2-wrap{max-width:900px;margin:0 auto}
+.px2-top{margin-bottom:48px}
+.px2-eyebrow{font-size:10px;font-weight:500;color:#00A98C;letter-spacing:3px;text-transform:uppercase;margin-bottom:14px}
+.px2-heading{font-size:36px;font-weight:300;color:#0F1F3D;letter-spacing:-1px;line-height:1.1;margin-bottom:10px}
+.px2-heading strong{font-weight:700}
+.px2-heading em{font-style:italic;color:#00A98C;font-weight:300}
+.px2-sub{font-size:14px;color:#6B7A99;font-weight:300;line-height:1.7;max-width:420px}
+.px2-card{background:#fff;border:0.5px solid #e2e6ea;border-radius:20px;overflow:hidden;display:grid;grid-template-columns:1fr 1.4fr}
+.px2-left{padding:40px 36px;border-right:0.5px solid #f0f2f5;display:flex;flex-direction:column;justify-content:space-between}
+.px2-price-row{display:flex;align-items:flex-start;gap:3px;margin-bottom:6px}
+.px2-cur{font-size:16px;font-weight:300;color:#9CA3AF;margin-top:6px}
+.px2-amt{font-size:72px;font-weight:700;color:#0F1F3D;letter-spacing:-3px;line-height:1}
+.px2-per{font-size:12px;color:#9CA3AF;font-weight:400;margin-bottom:28px}
+.px2-btn{display:flex;align-items:center;justify-content:center;width:100%;height:46px;border-radius:10px;background:#0F1F3D;color:#fff;font-size:13px;font-weight:600;cursor:pointer;border:none;font-family:'DM Sans',sans-serif;transition:all 0.2s;margin-bottom:10px;text-decoration:none}
+.px2-btn:hover{background:#172d55;transform:translateY(-1px)}
+.px2-note{font-size:11px;color:#B0B8C8;text-align:center}
+.px2-proof{display:flex;align-items:center;gap:9px;margin-top:24px}
+.px2-avs{display:flex}
+.px2-av{width:22px;height:22px;border-radius:50%;border:1.5px solid #fff;font-size:7px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-left:-7px;flex-shrink:0}
+.px2-av:first-child{margin-left:0}
+.px2-proof-t{font-size:11px;color:#B0B8C8;line-height:1.4}
+.px2-proof-t strong{color:#6B7A99;font-weight:500}
+.px2-right{padding:40px 36px}
+.px2-group{margin-bottom:24px}
+.px2-group:last-child{margin-bottom:0}
+.px2-glabel{font-size:9px;font-weight:500;color:#CBD5E1;letter-spacing:2px;text-transform:uppercase;margin-bottom:10px}
+.px2-glist{display:flex;flex-direction:column;gap:9px}
+.px2-gitem{display:flex;align-items:center;gap:9px;font-size:12.5px;color:#4B5563;font-weight:400}
+.px2-gcheck{width:17px;height:17px;border-radius:5px;background:#E8F8F5;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.px2-sep{height:0.5px;background:#F0F2F5;margin:20px 0}
+</style>
+<div class="px2-wrap">
+  <div class="px2-top">
+    <div class="px2-eyebrow">Simple pricing</div>
+    <div class="px2-heading"><strong>One plan.</strong> <em>Everything included.</em></div>
+    <div class="px2-sub">No per-ticket charges, no seat limits, no hidden fees. Just $15/month flat.</div>
+  </div>
+  <div class="px2-card">
+    <div class="px2-left">
+      <div>
+        <div class="px2-price-row">
+          <span class="px2-cur">$</span>
+          <span class="px2-amt">15</span>
+        </div>
+        <div class="px2-per">per month &nbsp;·&nbsp; cancel anytime</div>
+        <a href="#" class="px2-btn">Start free trial</a>
+        <div class="px2-note">No card required &nbsp;·&nbsp; 14 days free</div>
+      </div>
+      <div class="px2-proof">
+        <div class="px2-avs">
+          <div class="px2-av" style="background:#EEF2FF;color:#3730A3">SM</div>
+          <div class="px2-av" style="background:#E8F8F5;color:#065F46">JO</div>
+          <div class="px2-av" style="background:#FFFBEB;color:#92400E">TB</div>
+          <div class="px2-av" style="background:#F3E8FF;color:#7C3AED">MR</div>
+        </div>
+        <div class="px2-proof-t"><strong>240+ sellers</strong><br/>on the waitlist</div>
+      </div>
+    </div>
+    <div class="px2-right">
+      <div class="px2-group">
+        <div class="px2-glabel">AI tools</div>
+        <div class="px2-glist">
+          <div class="px2-gitem"><div class="px2-gcheck"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="#00C9A7" stroke-width="3" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg></div>AI customer support agent</div>
+          <div class="px2-gitem"><div class="px2-gcheck"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="#00C9A7" stroke-width="3" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg></div>AI shopping assistant</div>
+          <div class="px2-gitem"><div class="px2-gcheck"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="#00C9A7" stroke-width="3" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg></div>Unlimited AI-resolved tickets</div>
+        </div>
+      </div>
+      <div class="px2-sep"></div>
+      <div class="px2-group">
+        <div class="px2-glabel">Channels</div>
+        <div class="px2-glist">
+          <div class="px2-gitem"><div class="px2-gcheck"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="#00C9A7" stroke-width="3" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg></div>Shopify + WooCommerce + more</div>
+          <div class="px2-gitem"><div class="px2-gcheck"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="#00C9A7" stroke-width="3" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg></div>Instagram DMs + WhatsApp</div>
+        </div>
+      </div>
+      <div class="px2-sep"></div>
+      <div class="px2-group">
+        <div class="px2-glabel">Finance & operations</div>
+        <div class="px2-glist">
+          <div class="px2-gitem"><div class="px2-gcheck"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="#00C9A7" stroke-width="3" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg></div>Net profit dashboard</div>
+          <div class="px2-gitem"><div class="px2-gcheck"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="#00C9A7" stroke-width="3" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg></div>B2B invoice builder</div>
+          <div class="px2-gitem"><div class="px2-gcheck"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="#00C9A7" stroke-width="3" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg></div>Mobile app included</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section style="background:var(--surface);padding:96px 48px">
+  <div class="section-eyebrow">Early users</div>
+  <h2>Sellers love it.<br/><em>Here's why.</em></h2>
+  <p class="section-sub">From the waitlist — real feedback from Shopify and WooCommerce sellers who tried the beta.</p>
+
+  <div class="testimonials-grid">
+    <div class="testimonial">
+      <div class="testimonial-stars">★★★★★</div>
+      <div class="testimonial-text">"I was spending 2 hours a day on support. <strong>ShopScape's AI handles 90% of it automatically.</strong> I didn't realise how much time I was losing until it was gone."</div>
+      <div class="testimonial-author">
+        <div class="testimonial-avatar" style="background:#EEF2FF;color:#3730A3">SM</div>
+        <div>
+          <div class="testimonial-name">Sarah Mitchell</div>
+          <div class="testimonial-meta">WooCommerce seller · 3,200 orders</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial">
+      <div class="testimonial-stars">★★★★★</div>
+      <div class="testimonial-text">"Finally I can see <strong>actual profit after all fees</strong> from both my stores in one place. I was basically guessing before. The AI insight about my margins changed how I price."</div>
+      <div class="testimonial-author">
+        <div class="testimonial-avatar" style="background:#E8F8F5;color:#065F46">JO</div>
+        <div>
+          <div class="testimonial-name">James Okafor</div>
+          <div class="testimonial-meta">Shopify + WooCommerce · $8K/mo revenue</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial">
+      <div class="testimonial-stars">★★★★★</div>
+      <div class="testimonial-text">"I was paying for three separate tools and <strong>none of them talked to each other.</strong> ShopScape does everything in one place for $15. It's not even a comparison."</div>
+      <div class="testimonial-author">
+        <div class="testimonial-avatar" style="background:#FFFBEB;color:#92400E">LK</div>
+        <div>
+          <div class="testimonial-name">Laura Kim</div>
+          <div class="testimonial-meta">Shopify seller · Handmade jewellery</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" style="padding:96px 48px;background:#fff">
+  <div class="section-eyebrow">FAQ</div>
+  <h2>Common <em>questions.</em></h2>
+
+  <div class="faq-list">
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">Which platforms does ShopScape support? <span class="faq-icon">+</span></div>
+      <div class="faq-a">ShopScape currently supports Shopify and WooCommerce as first-class integrations, with more platforms on the way. We're actively adding support for additional ecommerce platforms — if you sell on a platform not listed, reach out and we'll prioritise it. The goal is to be your single dashboard regardless of where you sell.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">How does the AI shopping assistant work? <span class="faq-icon">+</span></div>
+      <div class="faq-a">The AI shopping assistant connects directly to your product catalogue and store data. It answers live product questions, recommends items based on what a shopper is browsing, handles size and stock queries, and suggests complementary products automatically. It works across your store, Instagram DMs, and WhatsApp — and takes minutes to set up with no coding required.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">How does the AI support agent know about my orders? <span class="faq-icon">+</span></div>
+      <div class="faq-a">Once you connect your store, ShopScape syncs your orders, tracking info, and product data in real time. The AI uses this live data to answer questions like "where is my order?" or "what's your return policy?" without any manual setup or scripting on your part.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">What if the AI gets something wrong? <span class="faq-icon">+</span></div>
+      <div class="faq-a">The AI is designed to escalate to you when it's unsure. You'll get a notification with the full conversation context so you can step in. You control which types of queries it handles and which it passes to you — and you can review every response it sends.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">How is $15/month possible? <span class="faq-icon">+</span></div>
+      <div class="faq-a">ShopScape uses efficient AI models tuned specifically for ecommerce — not the most expensive models on the market. Most solo sellers generate 200–400 support messages per month, which costs us a fraction of a dollar to process. We pass those savings to you with a flat, predictable price.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">Is there a mobile app? <span class="faq-icon">+</span></div>
+      <div class="faq-a">Yes — a full iOS and Android app is included with your subscription. Check your dashboard, review support conversations, manage your shopping assistant, and send invoices from anywhere.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">Can I cancel anytime? <span class="faq-icon">+</span></div>
+      <div class="faq-a">Absolutely. No contracts, no lock-ins. Cancel from your settings page at any time and you won't be charged again. You'll keep access until the end of your billing period.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="cta-section">
+  <h2>Your shop runs.<br/>You <em>sleep.</em></h2>
+  <p>Join 240+ sellers on the waitlist. Free trial, no card needed.</p>
+  <a href="#" class="btn btn-teal btn-lg">Get early access — free</a>
+  <div class="cta-sub">14-day free trial · $15/mo after · Cancel anytime</div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="nav-logo">
+    <svg width="24" height="24" viewBox="0 0 96 100" fill="none">
+  <rect x="4" y="4" width="55" height="55" rx="13" fill="none" stroke="#0F1F3D" stroke-width="3"/>
+  <rect x="28" y="26" width="55" height="55" rx="13" fill="none" stroke="#00C9A7" stroke-width="3"/>
+  <path d="M34 81 L26 94 L48 81" fill="none" stroke="#00C9A7" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>
+    <div class="footer-logo-text">shop<strong>scape</strong></div>
+  </div>
+  <div class="footer-links">
+    <a href="#">Privacy</a>
+    <a href="#">Terms</a>
+    <a href="#">Contact</a>
+    <a href="#">Twitter</a>
+  </div>
+  <div class="footer-copy">© 2026 ShopScape. All rights reserved.</div>
+</footer>
+
+<script>
+function toggleFaq(el) {
+  const answer = el.nextElementSibling;
+  const icon = el.querySelector('.faq-icon');
+  const isOpen = answer.classList.contains('open');
+  document.querySelectorAll('.faq-a').forEach(a => a.classList.remove('open'));
+  document.querySelectorAll('.faq-icon').forEach(i => i.classList.remove('open'));
+  if (!isOpen) {
+    answer.classList.add('open');
+    icon.classList.add('open');
+  }
+}
+</script>
+</body>
+</html>
